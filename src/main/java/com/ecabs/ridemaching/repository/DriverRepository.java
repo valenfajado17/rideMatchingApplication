@@ -4,7 +4,6 @@ import com.ecabs.ridemaching.model.Driver;
 import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
