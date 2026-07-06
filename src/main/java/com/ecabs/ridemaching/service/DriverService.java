@@ -48,11 +48,12 @@ public class DriverService {
         return toResponse(driver);
     }
 
-    public List<NearbyDriverResponse> getNearestDriversAvailable(Location pickup) {
+    public List<NearbyDriverResponse> getNearestDriversAvailable(Location pickup, int count) {
         return driverRepository.findAll().stream()
                 .filter(Driver::isAvailable)
                 .map(d -> new NearbyDriverEntry(d, d.getLocation().distanceTo(pickup)))
                 .sorted(Comparator.comparingDouble(NearbyDriverEntry::distance))
+                .limit(count)
                 .map(e-> new NearbyDriverResponse(
                         e.driver.getDriverId(),
                         e.driver().getName(),

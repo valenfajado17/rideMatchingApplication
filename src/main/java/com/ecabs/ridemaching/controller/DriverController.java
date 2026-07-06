@@ -48,7 +48,7 @@ public class DriverController {
     @PostMapping("/nearby")
     public ResponseEntity<List<NearbyDriverResponse>> getDriversNearby(@RequestBody NearbyDriverRequest request) {
         Location location = new Location(request.location().x(), request.location().y());
-        List<NearbyDriverResponse> nearbyDrivers = driverService.getNearestDriversAvailable(location);
+        List<NearbyDriverResponse> nearbyDrivers = driverService.getNearestDriversAvailable(location, request.count());
         return ResponseEntity.ok(nearbyDrivers);
     }
 }
